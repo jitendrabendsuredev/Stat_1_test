@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Statistics for ML – Test</title>
+<meta name="claude:search" content="Student test on Statistics for Machine Learning with 100 multiple choice questions and 10 Python programming questions covering descriptive statistics, data distributions and hypothesis testing. Has a timer, auto scoring and answer review.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--c:#fff;--t:#1d2433;--m:#5b6478;--p:#4f46e5;--ok:#15803d;--no:#b91c1c;--b:#dde1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141c;--c:#1c2030;--t:#e8ebf5;--m:#9aa3b8;--p:#818cf8;--ok:#4ade80;--no:#f87171;--b:#2c3247;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12141c;--c:#1c2030;--t:#e8ebf5;--m:#9aa3b8;--p:#818cf8;--ok:#4ade80;--no:#f87171;--b:#2c3247;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:820px;margin:auto;padding:16px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;z-index:5;flex-wrap:wrap}
+h1{font-size:22px;margin:16px 0 4px}h2{font-size:18px;margin:28px 0 8px;color:var(--p)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin:10px 0}
+.q{font-weight:600;margin-bottom:8px}
+label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}label:hover{background:var(--bg)}
+.ok{background:rgba(21,128,61,.18)}.no{background:rgba(185,28,28,.18)}
+input[type=text],textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:14px monospace}
+button{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:16px;cursor:pointer}
+#res{display:none;text-align:center;font-size:20px}.m{color:var(--m);font-size:14px}
+</style></head><body><div class="w">
+<div class="bar"><b>Time left: <span id="tm">120:00</span></b><span id="pg">Answered: 0/100</span></div>
+<h1>Statistics for Machine Learning – Test</h1>
+<p class="m">Topics: Descriptive Statistics • Data Distribution • Hypothesis Testing | Time: 2 hours | Part A: 100 MCQ (1 mark each) • Part B: 10 programs (5 marks each = 50)</p>
+<input type="text" id="nm" placeholder="Student name">
+<div id="res" class="card"></div>
+<h2>Part A – 100 MCQs</h2><div id="mq"></div>
+<h2>Part B – Programming (Python)</h2><div id="pq"></div>
+<p><button id="sb">Submit Test</button></p></div>
+<script>
+const Q=`What is the mean of 2,4,6,8,10?|5|6|7|8|1
+Median of 3,1,7,5,9 is|5|7|3|9|0
+Mode of 2,3,3,4,5,3 is|2|3|4|5|1
+Median of 1,2,3,4 is|2|2.5|3|2.4|1
+Which measure is most affected by outliers?|Median|Mode|Mean|IQR|2
+Which is a measure of central tendency?|Variance|Median|Range|IQR|1
+Range of 5,9,12,20 is|15|20|7|11|0
+Variance is the average of|deviations|squared deviations|absolute deviations|values|1
+Standard deviation is ___ of variance|square|square root|double|log|1
+If all values are same, std deviation is|1|0|mean|infinity|1
+Which measure is robust to outliers?|Mean|Range|Median|Std deviation|2
+Q2 (second quartile) equals|Mean|Median|Mode|Range|1
+IQR =|Q3 - Q1|Q3 + Q1|Max - Min|Q2 - Q1|0
+For data 1,2,3,4,100 the better centre is|Mean|Median|Range|Variance|1
+Sample variance divides by|n|n-1|n+1|n²|1
+Population variance divides by|n-1|n|2n|n+1|1
+Coefficient of variation =|Mean/SD|(SD/Mean)×100|Var/Mean|SD×Mean|1
+Positive skew means the long tail is on the|left|right|both sides|none|1
+In right-skewed data|Mean < Median|Mean = Median|Mean > Median|Mode > Mean|2
+In left-skewed data|Mean < Median|Mean > Median|Mean = Mode|Mean = Median|0
+Skewness of perfectly symmetric data is|1|0|-1|100|1
+Kurtosis measures|centre|tailedness/peakedness|only spread|correlation|1
+Which plot is best to spot outliers?|Box plot|Pie chart|Line chart|Venn diagram|0
+Line inside a box plot shows|Mean|Median|Mode|Max|1
+IQR rule lower outlier limit is|Q1 - 1.5×IQR|Q1 - IQR|Q3 - 1.5×IQR|Q1 + IQR|0
+Histogram shows|frequency distribution|correlation|hypothesis|p-value|0
+Which is categorical data?|Height|City name|Salary|Age|1
+Which is nominal data?|Gender|Rating 1-5|Temperature|Rank|0
+Which is ordinal data?|Blood group|Low/Medium/High|Colour|Pincode|1
+Which is continuous data?|Number of kids|Weight|Goals scored|Rooms|1
+Which is discrete data?|Height|Temperature|Number of students|Time|2
+df.describe() gives|only mean|summary statistics|only a plot|a model|1
+Pandas function for median|df.mid()|df.median()|df.centre()|df.med()|1
+Which gives a correlation matrix?|df.corr()|df.relate()|df.assoc()|df.cor2()|0
+50th percentile equals|Mean|Median|Q3|Mode|1
+Which is a measure of spread?|Mean|Mode|Standard deviation|Median|2
+Which is the mean of 10,20,30?|10|20|30|60|1
+Adding a constant to all values changes the std deviation by|adds constant|nothing|doubles|squares|1
+Normal distribution shape is|U-shaped|Bell-shaped|Flat|Skewed|1
+In a normal distribution, mean, median and mode are|different|equal|zero|negative|1
+Area under the normal curve to the left of the mean is|0.25|0.5|1|0|1
+A normal distribution curve is symmetric about the|mean|range|origin|maximum|0
+Z-score tells how many ___ a value is from the mean|units|standard deviations|variances|medians|1
+Standard normal distribution has mean and SD|1, 0|0, 1|0, 0|1, 1|1
+Z-score formula is|(x-μ)/σ|(x+μ)/σ|σ/(x-μ)|(μ-x)σ|0
+x=70, μ=50, σ=10 gives z =|1|2|3|0.5|1
+Z-score of the mean is|1|0|-1|σ|1
+|z| greater than 3 usually indicates|normal value|outlier|the mean|the median|1
+In a uniform distribution all outcomes are|unequal|equally likely|zero|negative|1
+Binomial distribution has|continuous outcomes|fixed n trials, 2 outcomes each|infinite trials|no trials|1
+A single coin toss follows|Bernoulli|Normal|Poisson|Uniform|0
+Poisson distribution models|events in a fixed interval|heights|exam marks|correlation|0
+Human height is typically|Normal|Binomial|Poisson|Bernoulli|0
+Number of customer calls per hour is|Normal|Poisson|Uniform|t-distribution|1
+Mean of a binomial distribution is|np|n/p|p/n|n+p|0
+Total area under any probability density curve is|0|1|100|infinity|1
+In a normal distribution the mean lies at the|peak (centre)|tail|edge|bottom|0
+Repeated yes/no trials (n times) follow which distribution?|Binomial|Uniform|Normal|Exponential|0
+Probability of getting a head in a fair coin toss is|0.5|1|0|2|0
+Possible values of a Poisson distribution are|negative decimals|counts 0,1,2,3...|only 0 and 1|only 1|1
+Rolling a fair die follows which distribution?|Uniform (discrete)|Normal|Poisson|Exponential|0
+sklearn tool that converts data to z-scores|MinMaxScaler|StandardScaler|LabelEncoder|OneHotEncoder|1
+A distribution with a longer tail on the right is|left-skewed|right-skewed|symmetric|uniform|1
+Shapiro-Wilk test checks|normality|mean difference|variance only|correlation|0
+Exponential distribution models|waiting time|height|coin toss|exam marks|0
+Which of these is a continuous distribution?|Binomial|Poisson|Normal|Bernoulli|2
+Sum of all probabilities of a discrete distribution is|0|1|0.5|100|1
+A bimodal distribution has|one peak|two peaks|no peak|flat top|1
+Probability of an impossible event is|1|0|0.5|-1|1
+Probability values lie between|-1 and 1|0 and 1|0 and 100|1 and 10|1
+If P(A)=0.3, P(not A) =|0.3|0.7|1.3|0|1
+Null hypothesis (H0) states|there is an effect|there is no effect/difference|H1 is true|p < 0.05|1
+Alternative hypothesis (H1) states|no effect|there is an effect/difference|mean = 0|nothing|1
+p-value is the probability of|H0 being true|data this extreme if H0 is true|H1 being true|α|1
+If p < α we|reject H0|accept H0|reject H1|retest|0
+Most common α value is|0.5|0.05|0.9|5|1
+If p > α we|reject H0|fail to reject H0|prove H0|accept H1|1
+Type I error means|rejecting a true H0|failing to reject a false H0|accepting true H1|no error|0
+Type II error means|rejecting a true H0|failing to reject a false H0|wrong p-value|no error|1
+Probability of Type I error equals|β|α|1-α|p|1
+Power of a test =|α|1-β|1-α|β|1
+95% confidence level corresponds to α =|0.95|0.05|0.5|0.1|1
+A one-tailed test checks|one direction|both directions|nothing|categories|0
+Two-tailed alternative hypothesis is|μ > μ0|μ < μ0|μ ≠ μ0|μ = μ0|2
+Z-test is used when|σ known or n large|n is tiny only|data is categorical|never|0
+One-sample t-test compares|sample mean with a known value|two proportions|two categories|two variances|0
+Independent two-sample t-test compares|two group means|two categories|correlation|nothing|0
+Paired t-test is used for|before-after on same subjects|different groups|3 groups|categorical data|0
+ANOVA compares means of|3 or more groups|2 proportions|correlation|medians only|0
+ANOVA uses which statistic?|t|F|χ²|Z|1
+Chi-square test is mainly for|categorical variables|numeric means|regression|only normality|0
+Chi-square test of independence checks|relation between 2 categorical variables|mean difference|variance|skew|0
+Degrees of freedom for one-sample t-test|n|n-1|n+1|n-2|1
+Critical region is where|H0 is rejected|H0 is accepted|mean lies|nothing happens|0
+A confidence interval gives a range of|likely values of the population parameter|only sample values|only outliers|p-values|0
+A wider confidence interval means|more precision|less precision|zero error|bigger n|1
+Increasing sample size makes the CI|wider|narrower|same|invalid|1
+Z critical value for 5% two-tailed is|1.64|1.96|2.58|1|1
+Z critical value for 99% CI is|1.96|2.58|1.64|3|1
+Statistically significant means result is|always important|unlikely due to chance alone|proof H0 is true|p > 0.05|1
+p = 0.03 and α = 0.05 means|fail to reject H0|reject H0|accept H0|invalid test|1
+p = 0.2 and α = 0.05 means|reject H0|fail to reject H0|H1 is true|α is wrong|1
+scipy function for one-sample t-test|ttest_1samp|ttest_one|tt_sample|sample_t|0
+scipy function for independent t-test|ttest_ind|ttest_rel|f_oneway|chi2_contingency|0
+scipy function for ANOVA|f_oneway|ttest_ind|shapiro|pearsonr|0
+scipy function for chi-square independence test|chi2_contingency|ttest_ind|f_oneway|norm.pdf|0`.split("\n").map(l=>l.split("|"));
+const P=["Load a CSV with a 'salary' column. Print describe(), and find mean, median and mode of salary.",
+"For list [12,15,14,10,18,20,22,100] calculate range, variance, std deviation and IQR using NumPy.",
+"Detect outliers in a numeric column using the IQR rule and draw a box plot.",
+"Plot histogram + KDE of a numeric column and print its skewness and kurtosis. Decide whether the data is left-skewed, right-skewed or symmetric.",
+"Generate 1000 samples from Normal(μ=50, σ=10) using NumPy, print their mean and std, and plot the histogram.",
+"One-sample t-test (ttest_1samp): marks = [55,62,58,65,70,52,60,68,63,59]. Test whether the average marks differ from 60 (α=0.05). Write H0, H1, p-value and conclusion.",
+"Paired t-test (ttest_rel): before = [60,65,70,55,62], after = [66,70,74,60,68] (marks before/after training). Did the training improve the marks? Write H0, H1, p-value and conclusion.",
+"ANOVA (f_oneway): marks of 3 batches: A = [60,65,70,62], B = [75,80,78,82], C = [55,58,60,57]. Is there a difference between the batch means (α=0.05)? Write the conclusion.",
+"Independent t-test (ttest_ind): compare Group A = [50,55,60,65,70] and Group B = [60,66,72,75,80]. Write H0, H1, p-value and conclusion.",
+"Chi-square test (chi2_contingency): use the 2×2 table Gender (Male/Female) vs Purchase (Yes/No) with counts [[30,20],[15,35]]. Is gender related to purchase? Write p-value and conclusion."];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const M=Q.map(r=>({q:r[0],o:sh([0,1,2,3].map(i=>({t:r[i+1],c:i==+r[5]})))}));
+mq.innerHTML=M.map((m,i)=>`<div class="card"><div class="q">${i+1}. ${m.q}</div>`+m.o.map((o,j)=>`<label id="l${i}_${j}"><input type="radio" name="q${i}" value="${j}"> ${o.t}</label>`).join("")+`</div>`).join("");
+pq.innerHTML=P.map((p,i)=>`<div class="card"><div class="q">P${i+1}. ${p} <span class="m">(5 marks)</span></div><textarea rows="6" placeholder="Write your Python code here"></textarea></div>`).join("");
+document.addEventListener("change",()=>{pg.textContent="Answered: "+document.querySelectorAll("#mq input:checked").length+"/100"});
+let s=7200,done=false;const iv=setInterval(()=>{s--;tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s<=0)fin()},1000);
+function fin(){if(done)return;done=true;clearInterval(iv);let sc=0;
+M.forEach((m,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);m.o.forEach((o,j)=>{if(o.c)document.getElementById(`l${i}_${j}`).classList.add("ok")});
+if(v){if(m.o[v.value].c)sc++;else document.getElementById(`l${i}_${v.value}`).classList.add("no")}});
+document.querySelectorAll("input[type=radio]").forEach(r=>r.disabled=true);
+res.style.display="block";res.innerHTML=`<b>${nm.value||"Student"}</b><br>Part A score: <b>${sc}/100</b><br><span class="m">Part B (50 marks) is checked manually by the teacher. Green = correct, red = your wrong answer.</span>`;
+scrollTo({top:0,behavior:"smooth"});sb.disabled=true}
+sb.onclick=()=>{if(confirm?0:0){}fin()};
+</script></body></html>
